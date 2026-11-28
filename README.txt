@@ -1,21 +1,10 @@
-SmartStock AI — Starter Prototype
+SmartStock AI — Market Dashboard Update
 
-चलाने का तरीका:
-1. ZIP extract करें।
-2. index.html को browser में खोलें।
+Upload these files to the root of your existing SmartStockAI GitHub repository, replacing the matching files:
+- index.html
+- style.css
+- app.js
 
-अभी काम करता है:
-- Responsive dashboard
-- Sidebar navigation
-- Modules की सूची
-- Basic module search
-- Demo chat interface
+This update adds a clear Market Watch table for NIFTY 50, BANK NIFTY, SENSEX, INDIA VIX, RELIANCE and HDFCBANK. It intentionally shows dashes until a legitimate data provider/API is connected. It does not generate fake prices and does not yet provide live quotes.
 
-अभी काम नहीं करता:
-- Live NSE/BSE data
-- AI answers या GPT/Claude/Gemini API
-- Real login/database
-- Alerts, backup, email
-- Broker orders
-
-यह केवल शुरुआती frontend prototype है। असली फीचर्स के लिए backend, सुरक्षित authentication और अधिकृत data/API integrations की जरूरत होगी। API keys को frontend में कभी न रखें।
+GitHub Pages can host the front end, but live market data generally needs an authorized provider and often a small secure backend/proxy. Never put secret API keys in app.js or any public GitHub file.
