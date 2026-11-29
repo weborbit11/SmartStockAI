@@ -14,6 +14,32 @@
   <div id="csvSummary"></div>
 
   <div style="overflow-x:auto">
+    <!-- SmartStock AI Chart Analysis -->
+<section id="chart-analysis">
+  <h2>AI Chart Analysis</h2>
+  <p>शेयर का नाम चुनकर चार्ट विश्लेषण शुरू करें।</p>
+
+  <div class="chart-controls">
+    <input
+      type="text"
+      id="stockSymbol"
+      placeholder="Stock Symbol (जैसे RELIANCE)"
+    >
+
+    <select id="chartTimeframe">
+      <option value="5min">5 Minute</option>
+      <option value="15min">15 Minute</option>
+      <option value="1day">Daily</option>
+      <option value="1week">Weekly</option>
+    </select>
+
+    <button id="analyzeChartBtn">Analyze Chart</button>
+  </div>
+
+  <div id="chartResult">
+    अभी कोई चार्ट विश्लेषण नहीं हुआ है।
+  </div>
+</section>
     <table id="csvTable">
       <thead></thead>
       <tbody></tbody>
