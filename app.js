@@ -114,6 +114,5 @@ async function checkBackendConnection() {
     statusElement.textContent = "Disconnected";
   }
 }
-
-checkBackendConnection();
+window.addEventListener("load", checkBackendConnection);
 
