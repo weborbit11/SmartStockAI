@@ -115,4 +115,17 @@ async function checkBackendConnection() {
   }
 }
 window.addEventListener("load", checkBackendConnection);
+// SmartStock AI Chart Analysis
+document.getElementById("analyzeChartBtn")?.addEventListener("click", function () {
+  const symbol = document.getElementById("stockSymbol").value.trim();
+  const timeframe = document.getElementById("chartTimeframe").value;
+  const result = document.getElementById("chartResult");
 
+  if (!symbol) {
+    result.textContent = "कृपया पहले Stock Symbol लिखें।";
+    return;
+  }
+
+  result.textContent =
+    `${symbol.toUpperCase()} चुना गया है। Timeframe: ${timeframe}. वास्तविक मार्केट डेटा स्रोत जुड़ने के बाद विश्लेषण उपलब्ध होगा।`;
+});
