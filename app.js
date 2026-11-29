@@ -90,3 +90,5 @@ if (csvInput) {
     reader.readAsText(file);
   });
 }
+reader.readAsText(file);
+console.log("CSV reader started");
