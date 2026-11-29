@@ -106,7 +106,6 @@ async function checkBackendConnection() {
     if (!response.ok) {
       throw new Error("Backend response error");
     }
-
     const data = await response.json();
 
     statusElement.textContent =
