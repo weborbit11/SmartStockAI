@@ -90,5 +90,31 @@ if (csvInput) {
     reader.readAsText(file);
   });
 }
+// SmartStock AI Backend Connection
+async function checkBackendConnection() {
+  const statusElement = document.getElementById("backendStatus");
 
+  if (!statusElement) return;
+
+  statusElement.textContent = "Connecting...";
+
+  try {
+    const response = await fetch(
+      "https://smartstockai.sunilseervi212121.workers.dev"
+    );
+
+    if (!response.ok) {
+      throw new Error("Backend response error");
+    }
+
+    const data = await response.json();
+
+    statusElement.textContent =
+      data.status === "success" ? "Connected" : "Disconnected";
+  } catch (error) {
+    statusElement.textContent = "Disconnected";
+  }
+}
+
+checkBackendConnection();
 
