@@ -90,42 +90,28 @@ if (csvInput) {
     reader.readAsText(file);
   });
 }
-// SmartStock AI Backend Connection
-async function checkBackendConnection() {
-  const statusElement = document.getElementById("backendStatus");
 
-  if (!statusElement) return;
-
-  statusElement.textContent = "Connecting...";
-
-  try {
-    const response = await fetch(
-      "https://smartstockai.sunilseervi212121.workers.dev"
-    );
-
-    if (!response.ok) {
-      throw new Error("Backend response error");
-    }
-    const data = await response.json();
-
-    statusElement.textContent =
-      data.status === "success" ? "Connected" : "Disconnected";
-  } catch (error) {
-    statusElement.textContent = "Disconnected";
-  }
-}
-window.addEventListener("load", checkBackendConnection);
 // SmartStock AI Chart Analysis
 document.getElementById("analyzeChartBtn")?.addEventListener("click", function () {
   const symbol = document.getElementById("stockSymbol").value.trim();
   const timeframe = document.getElementById("chartTimeframe").value;
   const result = document.getElementById("chartResult");
+  const chart = document.getElementById("candlestickChart");
+  const status = document.getElementById("chartDataStatus");
 
   if (!symbol) {
     result.textContent = "कृपया पहले Stock Symbol लिखें।";
     return;
   }
 
+  const stock = symbol.toUpperCase();
+
   result.textContent =
-    `${symbol.toUpperCase()} चुना गया है। Timeframe: ${timeframe}. वास्तविक मार्केट डेटा स्रोत जुड़ने के बाद विश्लेषण उपलब्ध होगा।`;
+    `${stock} चुना गया है। Timeframe: ${timeframe}`;
+
+  chart.textContent =
+    `${stock} - ${timeframe} Chart`;
+
+  status.textContent =
+    "Historical Market Data API जुड़ने का इंतजार है। अभी कोई वास्तविक कीमत उपलब्ध नहीं है।";
 });
